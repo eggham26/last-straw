@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Last Straw</title>
+  <meta name="description" content="A daily guessing game. Three bridges a day. Load each one up to its limit, if you know what things weigh.">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><path fill='%2316213e' d='M0 0h16v16H0z'/><path fill='%23ffc83d' d='M6 2h4v4H6z'/><path fill='%23d8433b' d='M3 7h10v2H3z'/><path fill='%23e08a2c' d='M0 11h16v2H0z'/><path fill='%23fff6e0' d='M4 9h2v2H4zM10 9h2v2h-2z'/></svg>">
+  <link rel="preload" href="fonts/laststraw.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Last Straw <span id="number"></span></h1>
+      <button id="sound" class="icon" type="button" aria-label="Sound" aria-pressed="true">♪ ON</button>
+    </header>
+    <p class="rule">Load <b id="range">the right weight</b> without breaking the bridge!</p>
+    <p id="notice" class="notice" hidden></p>
+    <div class="scene" id="scene">
+      <div class="hud"><span id="place"></span><span class="marks" id="marks" aria-hidden="true"></span></div>
+      <p class="call" id="call" aria-live="polite" hidden></p>
+    </div>
+
+    <section id="play" class="panel" hidden>
+      <div class="object">
+        <b id="name" aria-live="polite"></b>
+        <small id="progress"></small>
+        <div class="meter" id="meter" aria-hidden="true"><i id="fill"></i></div>
+        <span><b id="count">0</b> lb loaded</span>
+        <small id="room"></small>
+      </div>
+      <div class="buttons">
+        <button id="skip" class="skip" type="button">Skip</button>
+        <button id="load" class="load" type="button">Load</button>
+        <button id="cross" class="cross" type="button">Cross ▶</button>
+      </div>
+      <p class="intro" id="intro" hidden></p>
+      <p class="shout" id="shout" hidden></p>
+    </section>
+
+    <section id="results" class="panel" hidden>
+      <h2 id="headline" tabindex="-1"></h2>
+      <p class="score"><b id="score"></b> <span id="outof"></span></p>
+      <p id="detail"></p>
+      <button id="go" class="load" type="button" hidden></button>
+      <ul id="days" class="days"></ul>
+      <div id="versus" class="versus" hidden></div>
+      <button id="share" class="load" type="button">Copy result and challenge link</button>
+      <textarea id="sharetext" aria-label="Result to copy" rows="3" readonly hidden></textarea>
+      <dl id="stats"></dl>
+      <p id="next" class="next"></p>
+      <div id="lists"></div>
+    </section>
+    <noscript><p class="notice">Last Straw needs JavaScript turned on.</p></noscript>
+  </main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
