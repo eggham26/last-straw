@@ -7,7 +7,7 @@
 
 import { STAGES, seededRandom } from './puzzle.js';
 
-const VERSION = 3;
+const VERSION = 4;
 const MOST = 3000; // no bridge holds more than this
 
 function scramble(bytes, number) {

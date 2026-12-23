@@ -1,7 +1,7 @@
 // Saved attempts and settings. Falls back to memory if the browser won't let us
 // read or write localStorage, so the game still plays.
 
-const KEY = 'last-straw:v4';
+const KEY = 'last-straw:v5';
 let memory = {};
 let blocked = false;
 

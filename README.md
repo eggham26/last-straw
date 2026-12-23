@@ -52,6 +52,10 @@ minimum loses. A day's score is the total carried over the bridges that were cro
 `STAGES` in `js/puzzle.js` sets the object mix, how generous the limit is (`hold`) and how close
 to it you must get (`need`). Raise `need` to make the game harder.
 
+Every stage is also checked for fairness (`isFair`). No object wins by itself, skipping any one
+object still leaves a way to win, and loading everything that fits always gets you across. The
+day's objects are dealt out again until all three stages pass.
+
 ## Adding a theme
 
 Themes are plain data in `js/themes.js`. Add them in threes, so each day still gets three that

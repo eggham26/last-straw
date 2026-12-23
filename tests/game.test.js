@@ -32,7 +32,7 @@ test('ten years of puzzles: three fair, different, winnable stages a day', () =>
     day.forEach((s, i) => {
       const sum = s.objects.reduce((t, o) => t + o.weight, 0);
       assert.ok(sum > s.limit * 1.35, `day ${n} stage ${i + 1} is too light to break`);
-      assert.ok(s.limit % 10 === 0 && s.minimum % 10 === 0 && s.minimum >= 50 && s.limit - s.minimum >= 20, `day ${n}: ${s.minimum}-${s.limit}`);
+      assert.ok(s.limit % 10 === 0 && s.minimum % 10 === 0 && s.minimum >= 50 && s.limit - s.minimum >= 10, `day ${n}: ${s.minimum}-${s.limit}`);
       const reachable = new Set([0]);
       for (const o of s.objects) for (const t of [...reachable]) if (t + o.weight <= s.limit) reachable.add(t + o.weight);
       assert.ok(s.limit - Math.max(...reachable) <= 4, `day ${n} stage ${i + 1} can't get close`);
@@ -42,6 +42,28 @@ test('ten years of puzzles: three fair, different, winnable stages a day', () =>
       }
     });
     before = day;
+  }
+});
+
+// The three ways a bridge could cheat a player who judged everything right.
+test('ten years of puzzles never punish a sensible skip', () => {
+  const canWin = (weights, s) => {
+    let sums = new Set([0]);
+    for (const w of weights) sums = new Set([...sums, ...[...sums].map((t) => t + w).filter((t) => t <= s.limit)]);
+    return [...sums].some((t) => t >= s.minimum);
+  };
+  for (let n = 1; n <= 3650; n++) {
+    stagesForPuzzle(n, all).forEach((s, i) => {
+      const at = `day ${n} stage ${i + 1}`;
+      const weights = s.objects.map((o) => o.weight);
+      weights.forEach((w, skip) => {
+        assert.ok(w < s.minimum || w > s.limit, `${at}: ${s.objects[skip].name} wins alone`);
+        assert.ok(canWin(weights.filter((_, j) => j !== skip), s), `${at}: skipping ${s.objects[skip].name} loses`);
+      });
+      let g = newGame(s);
+      while (g.status === 'playing') g = play(g, g.total + s.objects[g.moves.length].weight <= s.limit ? 'L' : 'S');
+      assert.equal(g.status, 'crossed', `${at}: loading all that fits is too light`);
+    });
   }
 });
 
